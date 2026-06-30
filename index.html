@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BharatYatra | Explore the Soul of India</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Discover majestic tourist destinations across all corners of India. Plan your customized budget or luxury tours, calculate rates with group discounts, hire native guides, and read traveler experiences.">
+  
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Bootstrap 5 CSS CDN for grid & spacing -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- --- NAVIGATION HEADER --- -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-blur sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand font-heading d-flex align-items-center gap-2" href="#">
+        <i class="fas fa-dharmachakra text-accent animate-spin-slow"></i>
+        BharatYatra
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-3 mt-3 mt-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="#explore-section">Explore Spots</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#quiz-section">Vibe Quiz</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#calculator-section">Packages</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#blog-section">Traveler Stories</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-accent-gradient px-4 py-2 text-dark text-decoration-none" href="#calculator-section">
+              <i class="fas fa-plane-departure"></i> Book Tour
+            </a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a href="#" class="btn-circle-glass position-relative" id="wishlist-trigger" title="View Wishlist">
+              <i class="far fa-heart"></i>
+              <span class="badge-wishlist position-absolute" id="wishlist-count">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- --- HERO SECTION --- -->
+  <header class="hero-section text-center text-light d-flex align-items-center">
+    <div class="container hero-content py-5">
+      <span class="hero-subtitle mb-3 d-inline-block">Unveil the Soul of India</span>
+      <h1 class="hero-title mb-4">Where Ancient Wonders Meet Modern Wanderlust</h1>
+      <p class="lead text-light-muted mb-5 max-w-600 mx-auto">
+        Embark on a voyage across India's breathtaking corners. From snow-clad Himalayan passes to warm golden beaches, explore personalized packages, discounts, and native guides.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#quiz-section" class="btn btn-accent-gradient btn-lg">
+          Are You Ready? <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#explore-section" class="btn btn-circle-glass border-white btn-lg px-4" style="border-radius: 8px; width: auto; height: auto;">
+          Explore Destinations
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- INTERACTIVE VIBE MATCHING QUIZ --- -->
+  <section class="py-5" id="quiz-section" style="background: radial-gradient(circle at center, rgba(99, 102, 241, 0.05) 0%, transparent 70%);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-accent text-uppercase small tracking-wider fw-bold">Wanderlust Matcher</span>
+        <h2 class="mt-2 font-heading fs-1">Are you ready for your journey?</h2>
+        <p class="text-muted">Take our 3-question vibe check to discover your next dream destination in India.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card-glass p-5">
+            <form id="vibe-quiz-form">
+              <!-- Question 1 -->
+              <div class="mb-4">
+                <h5 class="text-light-accent mb-3 font-heading"><i class="fas fa-compass text-accent me-2"></i>1. What is your travel vibe?</h5>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-vibe" value="spiritual" class="form-check-input me-2" required>
+                      <span>Spiritual & Peace</span>
+                    </label>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-vibe" value="adventure" class="form-check-input me-2">
+                      <span>Adventure & Wildlife</span>
+                    </label>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-vibe" value="relax" class="form-check-input me-2">
+                      <span>Relaxing & Nature</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 2 -->
+              <div class="mb-4">
+                <h5 class="text-light-accent mb-3 font-heading"><i class="fas fa-users text-accent me-2"></i>2. Who are you traveling with?</h5>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-companion" value="solo" class="form-check-input me-2" required>
+                      <span>Solo Wanderer</span>
+                    </label>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-companion" value="couple" class="form-check-input me-2">
+                      <span>With Partner</span>
+                    </label>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-companion" value="group" class="form-check-input me-2">
+                      <span>Family & Friends</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question 3 -->
+              <div class="mb-5">
+                <h5 class="text-light-accent mb-3 font-heading"><i class="fas fa-mountain text-accent me-2"></i>3. Choose your climate and landscape:</h5>
+                <div class="row g-3">
+                  <div class="col-md-3">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-climate" value="north" class="form-check-input me-2" required>
+                      <span>Snow & Heights</span>
+                    </label>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-climate" value="south" class="form-check-input me-2">
+                      <span>Tropical & Coasts</span>
+                    </label>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-climate" value="west" class="form-check-input me-2">
+                      <span>Desert & Heritage</span>
+                    </label>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="card-glass p-3 w-100 text-center cursor-pointer d-block">
+                      <input type="radio" name="quiz-climate" value="any" class="form-check-input me-2">
+                      <span>Any Vibe</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center">
+                <button type="submit" class="btn btn-accent-gradient btn-lg px-5">
+                  Match My Destination <i class="fas fa-magic ms-2"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- EXPLORE DESTINATIONS SECTION --- -->
+  <section class="py-5" id="explore-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-accent text-uppercase small tracking-wider fw-bold">Wanderlust Archives</span>
+        <h2 class="mt-2 font-heading fs-1">Explore Places Across India</h2>
+        <p class="text-muted">Search destinations, filter by corners of India or travel themes.</p>
+      </div>
+
+      <!-- Search & Filters Panel -->
+      <div class="card-glass p-4 mb-5">
+        <div class="row g-4 align-items-center">
+          <!-- Search input -->
+          <div class="col-lg-4 col-md-6">
+            <div class="position-relative">
+              <input type="text" id="search-input" class="form-control ps-5" placeholder="Search by state, city, name...">
+              <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+            </div>
+          </div>
+          
+          <!-- Region Tab Selectors -->
+          <div class="col-lg-8 col-md-6">
+            <div class="region-tabs-container">
+              <button class="region-tab active" data-region="All">All Corners</button>
+              <button class="region-tab" data-region="North">North</button>
+              <button class="region-tab" data-region="South">South</button>
+              <button class="region-tab" data-region="East">East</button>
+              <button class="region-tab" data-region="West">West</button>
+              <button class="region-tab" data-region="Northeast">Northeast</button>
+              <button class="region-tab" data-region="Central">Central</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <hr class="border-muted-glass my-3">
+        <div class="cat-filters-container">
+          <button class="cat-filter active" data-cat="All">All Categories</button>
+          <button class="cat-filter" data-cat="Heritage">Heritage</button>
+          <button class="cat-filter" data-cat="Nature">Nature</button>
+          <button class="cat-filter" data-cat="Spiritual">Spiritual</button>
+          <button class="cat-filter" data-cat="Beach">Beaches</button>
+          <button class="cat-filter" data-cat="Adventure">Adventure</button>
+          <button class="cat-filter" data-cat="Wildlife">Wildlife</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Place Grid -->
+      <div class="row g-4" id="destinations-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- --- PACKAGE CALCULATOR SECTION --- -->
+  <section class="py-5" id="calculator-section" style="background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.04) 0%, transparent 60%);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-accent text-uppercase small tracking-wider fw-bold">Live Package Costing</span>
+        <h2 class="mt-2 font-heading fs-1">Plan Your Travel Package</h2>
+        <p class="text-muted">Customize hotel tiers, transport, meals, group guide languages, and see live pricing breakdowns.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Booking form / inputs -->
+        <div class="col-lg-7">
+          <div class="card-glass p-4 p-md-5 h-100">
+            <h3 class="font-heading mb-4 text-light-header border-bottom border-muted-glass pb-3">Customize Tour Options</h3>
+            <form id="booking-form">
+              <div class="row g-4">
+                
+                <!-- Destination -->
+                <div class="col-md-6">
+                  <label for="calc-destination" class="form-label text-muted small">Select Destination</label>
+                  <select id="calc-destination" class="form-select" required>
+                    <!-- Options loaded by JS -->
+                  </select>
+                </div>
+
+                <!-- Number of travelers -->
+                <div class="col-md-6">
+                  <label for="calc-people" class="form-label text-muted small">Number of Persons</label>
+                  <div class="position-relative">
+                    <input type="number" id="calc-people" class="form-control" value="1" min="1" max="100" required>
+                    <small class="text-accent-saffron position-absolute top-100 start-0 mt-1 d-block" style="font-size: 0.72rem;">
+                      <i class="fas fa-tags me-1"></i>5+: 10% Off | 10+: 20% Off
+                    </small>
+                  </div>
+                </div>
+
+                <!-- Hotel Quality -->
+                <div class="col-md-6 mt-5 mt-md-4">
+                  <label for="calc-hotel" class="form-label text-muted small">Hotel Accommodations</label>
+                  <select id="calc-hotel" class="form-select">
+                    <option value="budget">Budget Hotel / Homestay</option>
+                    <option value="luxury">Luxury Palace Resort / 5-Star</option>
+                  </select>
+                </div>
+
+                <!-- Travel Mode -->
+                <div class="col-md-6 mt-5 mt-md-4">
+                  <label for="calc-travel" class="form-label text-muted small">Travel & Transportation</label>
+                  <select id="calc-travel" class="form-select">
+                    <option value="budget">Train / Shared AC Cab</option>
+                    <option value="luxury">Flight / Private Premium SUV</option>
+                  </select>
+                </div>
+
+                <!-- Meal Plan Option -->
+                <div class="col-md-6">
+                  <label for="calc-lunch" class="form-label text-muted small">Lunch & Dinner Buffets</label>
+                  <select id="calc-lunch" class="form-select">
+                    <option value="yes">Included (All Meals Covered)</option>
+                    <option value="no">Self-service (Excluded)</option>
+                  </select>
+                </div>
+
+                <!-- Tour Guide configuration -->
+                <div class="col-md-6">
+                  <label for="calc-guide-type" class="form-label text-muted small">Local Sightseeing Guide</label>
+                  <select id="calc-guide-type" class="form-select">
+                    <option value="none">No Guide Needed</option>
+                    <option value="group">Combined Group Guide (Economical)</option>
+                    <option value="personal">Personal Guide (Dedicated Support)</option>
+                  </select>
+                </div>
+
+                <!-- Language setup -->
+                <div class="col-12">
+                  <label for="calc-language" class="form-label text-muted small">Preferred Guide Language</label>
+                  <select id="calc-language" class="form-select">
+                    <option value="standard">Standard Regional (English / Hindi / Native State Lang)</option>
+                    <option value="foreign">Foreign Language (+₹1000) (Spanish / French / German / Japanese)</option>
+                  </select>
+                </div>
+
+              </div>
+
+              <div class="mt-5 pt-3">
+                <button type="submit" class="btn btn-accent-gradient w-100 py-3 text-uppercase font-bold">
+                  Book Customized Package <i class="fas fa-check ms-2"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Receipt / Billing Panel -->
+        <div class="col-lg-5">
+          <div class="card-glass p-4 p-md-5 h-100 d-flex flex-column justify-content-between" style="border-color: rgba(245, 158, 11, 0.2);">
+            <div>
+              <h3 class="font-heading mb-4 text-light-header border-bottom border-muted-glass pb-3">Package Invoice Estimator</h3>
+              
+              <!-- Cost breakdown list -->
+              <div class="d-flex justify-content-between mb-3 py-2 border-bottom border-muted-glass">
+                <span class="text-muted">Hotel Accommodations:</span>
+                <span class="text-light fw-bold" id="out-hotel">₹0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-3 py-2 border-bottom border-muted-glass">
+                <span class="text-muted">Travel & Transit:</span>
+                <span class="text-light fw-bold" id="out-travel">₹0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-3 py-2 border-bottom border-muted-glass">
+                <span class="text-muted">Lunch & Dining (Buffets):</span>
+                <span class="text-light fw-bold" id="out-lunch">₹0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-3 py-2 border-bottom border-muted-glass">
+                <span class="text-muted">Tour Guide Assistance:</span>
+                <span class="text-light fw-bold" id="out-guide">₹0</span>
+              </div>
+
+              <!-- Group Discount applied -->
+              <div class="justify-content-between mb-3 py-2 border-bottom border-muted-glass text-success" id="out-discount-row" style="display: none;">
+                <span>Group Discount Applied:</span>
+                <span class="fw-bold" id="out-discount">-₹0</span>
+              </div>
+            </div>
+
+            <!-- Total Cost Card -->
+            <div class="bg-blur p-4 rounded-3 border border-muted-glass mt-4 text-center">
+              <span class="text-muted text-uppercase small d-block mb-1">Estimated Grand Total (3 Days Stay)</span>
+              <h2 class="font-heading text-light-accent fs-1 mb-0" id="out-total">₹0</h2>
+              <small class="text-muted mt-2 d-block">Includes hotel stays, transfers, lunch buffets, guides, & taxes.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- BLOG & TESTIMONIALS SECTION --- -->
+  <section class="py-5" id="blog-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-accent text-uppercase small tracking-wider fw-bold">Customer Journals</span>
+        <h2 class="mt-2 font-heading fs-1">Traveler Blogs & Stories</h2>
+        <p class="text-muted">Hear from travelers who completed their journey of a lifetime across India with us.</p>
+      </div>
+
+      <!-- Dynamic blog stories -->
+      <div class="row mb-5" id="blog-container">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Add Review/Blog Section -->
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card-glass p-4 p-md-5">
+            <h3 class="font-heading mb-4 text-light-header text-center">Share Your Traveling Experience</h3>
+            <form id="blog-form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="blog-name" class="form-label text-muted small">Your Name</label>
+                  <input type="text" id="blog-name" class="form-control" placeholder="e.g. John Doe" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="blog-country" class="form-label text-muted small">Country / City</label>
+                  <input type="text" id="blog-country" class="form-control" placeholder="e.g. London, UK" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="blog-destination" class="form-label text-muted small">Spot Visited</label>
+                  <input type="text" id="blog-destination" class="form-control" placeholder="e.g. Jaipur Pink City" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="blog-rating" class="form-label text-muted small">Your Rating</label>
+                  <select id="blog-rating" class="form-select">
+                    <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                    <option value="4.5">⭐⭐⭐⭐⭐ (4.5/5)</option>
+                    <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                    <option value="3">⭐⭐⭐ (3/5)</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="blog-title" class="form-label text-muted small">Story Title</label>
+                  <input type="text" id="blog-title" class="form-control" placeholder="e.g. Magical Sunset Trek" required>
+                </div>
+                <div class="col-12">
+                  <label for="blog-text" class="form-label text-muted small">Your Traveling Story</label>
+                  <textarea id="blog-text" class="form-control" rows="4" placeholder="Tell other travelers about your stay, transport, guide assistance, food, and what wowed you during your journey..." required></textarea>
+                </div>
+              </div>
+              <div class="text-center mt-4">
+                <button type="submit" class="btn btn-accent-gradient px-5">
+                  Publish Story <i class="fas fa-paper-plane ms-2"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- WISHLIST SLIDE DRAWER --- -->
+  <div class="wishlist-drawer bg-blur" id="wishlist-drawer">
+    <div class="wishlist-header p-4 d-flex justify-content-between align-items-center">
+      <h4 class="font-heading mb-0 text-light"><i class="fas fa-heart text-danger me-2"></i>My Wishlist</h4>
+      <button class="btn-circle-glass" id="close-wishlist" title="Close Drawer">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="wishlist-items-container" id="wishlist-items">
+      <!-- Rendered by JS -->
+    </div>
+    <div class="p-4 border-top border-muted-glass bg-blur">
+      <a href="#calculator-section" class="btn btn-accent-gradient w-100 py-3" onclick="document.getElementById('wishlist-drawer').classList.remove('open');">
+        Plan Trip For Saved Spots
+      </a>
+    </div>
+  </div>
+
+  <!-- --- QUIZ RESULT MODAL --- -->
+  <div class="modal-overlay" id="quiz-result-modal">
+    <div class="modal-dialog card-glass p-4 p-md-5">
+      <div class="d-flex justify-content-between align-items-center border-bottom border-muted-glass pb-3 mb-4">
+        <h4 class="font-heading mb-0 text-light"><i class="fas fa-bullseye text-accent me-2"></i>Your Vibe Match Recommendations</h4>
+        <button class="btn-circle-glass" id="close-quiz-result">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="quiz-result-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- --- FOOTER --- -->
+  <footer class="py-5 bg-blur border-top border-muted-glass mt-5">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-lg-4">
+          <a class="navbar-brand font-heading d-flex align-items-center gap-2 mb-3 text-light" href="#">
+            <i class="fas fa-dharmachakra text-accent"></i>
+            BharatYatra
+          </a>
+          <p class="text-muted small">
+            Connecting travelers to the ancient soul and contemporary marvels of India. Curated packages, experienced local guides, and seamless booking.
+          </p>
+          <div class="d-flex gap-3 mt-4">
+            <a href="#" class="btn-circle-glass"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="btn-circle-glass"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="btn-circle-glass"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn-circle-glass"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-md-3 col-6">
+          <h5 class="font-heading mb-3 text-light-accent">Corners of India</h5>
+          <ul class="list-unstyled small d-flex flex-column gap-2 text-muted">
+            <li><a href="#explore-section">North: Snow & Peaks</a></li>
+            <li><a href="#explore-section">South: Coastal Waterways</a></li>
+            <li><a href="#explore-section">East: Cultural Heritage</a></li>
+            <li><a href="#explore-section">West: Sandy Deserts</a></li>
+            <li><a href="#explore-section">Northeast: Living Root Bridges</a></li>
+            <li><a href="#explore-section">Central: Wildlife Reserves</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-md-4">
+          <h5 class="font-heading mb-3 text-light-accent">Newsletter</h5>
+          <p class="text-muted small mb-3">Subscribe to get seasonal tour discounts and curated lists of places to visit.</p>
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Enter your email">
+            <button class="btn btn-accent-gradient">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      
+      <hr class="border-muted-glass my-5">
+      
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 small text-muted">
+        <span>© 2026 BharatYatra. All Rights Reserved. Pair programmed with Antigravity.</span>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Help Center</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle JS (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Data and Logic scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
